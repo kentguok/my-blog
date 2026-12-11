@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1016" role="img" aria-label="模型结构与数据流向、shape 示意">
+<style><![CDATA[
+
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#111827; --muted:#4b5563; --faint:#6b7280; --line:#e5e7eb;
+  --mlm:#b45309; --mlm-fill:#fcd34d; --mlm-bg:#fffbeb; --mlm-bd:#f59e0b;
+  --mae:#6d28d9; --mae-fill:#ddd6fe; --mae-bg:#f5f3ff; --mae-bd:#8b5cf6;
+  --vis:#1d4ed8; --vis-fill:#dbeafe; --vis-bg:#eff6ff; --vis-bd:#60a5fa;
+  --ok:#047857; --ok-fill:#d1fae5; --ok-bg:#ecfdf5; --ok-bd:#34d399;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+a{color:var(--vis)}
+header{background:#0f172a;color:#f8fafc;padding:34px 0 26px}
+header h1{margin:0 0 8px;font-size:26px;line-height:1.35;letter-spacing:.2px}
+header p{margin:0;color:#cbd5e1;max-width:940px;font-size:14.5px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:3px 11px;font-size:12.5px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:13.5px;padding:4px 10px;border-radius:6px}
+nav a:hover{background:#f1f5f9;color:var(--ink)}
+section{scroll-margin-top:56px;padding:30px 0 6px}
+h3[id]{scroll-margin-top:64px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:24px 0 8px}
+h4{font-size:14.5px;margin:16px 0 6px;color:var(--muted)}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+small{color:var(--faint)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:13px;color:var(--faint);font-weight:600;margin-bottom:2px}
+.stat span{font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px}
+.eq{font-size:22px;text-align:center;margin:6px 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.c-mlm{color:var(--mlm);font-weight:700}
+.c-mae{color:var(--mae);font-weight:700}
+.c-vis{color:var(--vis);font-weight:700}
+.tag{display:inline-block;border-radius:5px;padding:0 7px;font-size:12.5px;font-weight:600;border:1px solid}
+.tag.mlm{color:var(--mlm);background:var(--mlm-bg);border-color:var(--mlm-bd)}
+.tag.mae{color:var(--mae);background:var(--mae-bg);border-color:var(--mae-bd)}
+.tag.vis{color:var(--vis);background:var(--vis-bg);border-color:var(--vis-bd)}
+.tag.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-bd)}
+.note{border-left:4px solid var(--vis-bd);background:var(--vis-bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn{border-left:4px solid var(--mlm-bd);background:var(--mlm-bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.note p,.warn p{margin:4px 0}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--faint);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.18)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0}
+.flow .box{flex:0 1 auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.45}
+.flow .box small{display:block;font-size:12px}
+.flow .box.mlm{border-color:var(--mlm-bd);background:var(--mlm-bg)}
+.flow .box.mae{border-color:var(--mae-bd);background:var(--mae-bg)}
+.flow .box.vis{border-color:var(--vis-bd);background:var(--vis-bg)}
+.flow .box.ok{border-color:var(--ok-bd);background:var(--ok-bg)}
+.flow .box.frozen{border-style:dashed;color:var(--muted)}
+.flow .arr{align-self:center;color:#94a3b8;font-size:18px;line-height:1}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:9px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:#0f172a;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.bar{display:flex;height:30px;border-radius:7px;overflow:hidden;border:1px solid var(--line);font-size:12.5px;margin:8px 0}
+.bar div{display:flex;align-items:center;justify-content:center;color:#1f2937;white-space:nowrap}
+footer{margin:36px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+/* ── SVG 文本样式 ── */
+svg text{font-family:inherit}
+.t-lbl{font-size:12.5px;fill:#334155;font-weight:600}
+.t-sm{font-size:11.5px;fill:#64748b}
+.t-mut{font-size:11px;fill:#9ca3b8;text-anchor:middle;dominant-baseline:central}
+.t-cell{font-size:13px;fill:#111827;text-anchor:middle;dominant-baseline:central}
+.t-x{font-size:13px;fill:#dc2626;text-anchor:middle}
+/* ── 模型结构图 ── */
+.mb{fill:#fff;stroke:#cbd5e1;stroke-width:1.2}
+.mb.vis{fill:#eff6ff;stroke:#60a5fa}
+.mb.frozen{fill:#f8fafc;stroke:#94a3b8;stroke-dasharray:5 4}
+.mb.llm{fill:#f8fafc;stroke:#64748b}
+.mb.mlm{fill:#fffbeb;stroke:#f59e0b}
+.mb.mae{fill:#f5f3ff;stroke:#8b5cf6}
+.mb.note{fill:#f8fafc;stroke:#e2e8f0}
+.mb.loss{fill:#fef3c7;stroke:#d97706;stroke-width:1.6}
+.t-bt{font-size:13px;font-weight:700;fill:#0f172a}
+.t-bl{font-size:11.5px;fill:#334155}
+.t-grp{font-size:10px;fill:#64748b}
+.t-eq{font-size:15px;font-weight:700;fill:#0f172a}
+.f-mlm{fill:#b45309;font-weight:700}
+.f-mae{fill:#6d28d9;font-weight:700}
+.f-vis{fill:#1d4ed8;font-weight:700}
+.fl{stroke-width:1.6;fill:none}
+.bar-gdn{fill:#e2e8f0;stroke:#94a3b8;stroke-width:.8}
+.bar-fa{fill:#bfdbfe;stroke:#3b82f6;stroke-width:.8}
+.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1}
+.cell.m{fill:var(--mlm-fill);stroke:var(--mlm-bd)}
+.cell.v{fill:var(--vis-fill);stroke:var(--vis-bd)}
+.cell.p{fill:var(--mae-fill);stroke:var(--mae-bd)}
+.cell.s{fill:#cbd5e1;stroke:#94a3b8}
+.cell.h{fill:#f1f5f9;stroke:#cbd5e1}
+.cell.hm{fill:var(--mlm-fill);stroke:var(--mlm-bd);stroke-width:1.6}
+.cell.no{fill:#f3f4f6;stroke:#e5e7eb}
+.tk{stroke-width:.7}
+.bidir{stroke:#64748b;stroke-width:1.2;fill:none}
+.cu{stroke:#dc2626;stroke-width:1;stroke-dasharray:4 3}
+
+]]></style>
+
+<defs>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/></marker>
+</defs>
+<rect x="30" y="20" width="350" height="62" rx="8" class="mb "/>
+<text x="42" y="41" class="t-bt">input_ids / labels（pack 后 bs = 1）</text>
+<text x="42" y="61" class="t-bl">input_ids (1, T)   labels (1, T)</text>
+<text x="42" y="79" class="t-bl">T ≤ 16 行 × 4096 = 65536</text>
+<rect x="400" y="20" width="360" height="62" rx="8" class="mb vis"/>
+<text x="412" y="41" class="t-bt">pixel_values / image_grid_thw</text>
+<text x="412" y="61" class="t-bl">pixel_values (P, 1536)，P = Σ t·h·w（patch 行数）</text>
+<text x="412" y="79" class="t-bl">image_grid_thw (I, 3)；MAE 选中行已是噪声</text>
+<rect x="30" y="112" width="350" height="62" rx="8" class="mb "/>
+<text x="42" y="133" class="t-bt">embed_tokens（与 lm_head 共享权重）</text>
+<text x="42" y="153" class="t-bl">Embedding(248320, 2048)</text>
+<text x="42" y="171" class="t-bl">→ inputs_embeds (1, T, 2048)</text>
+<rect x="400" y="112" width="360" height="120" rx="8" class="mb vis frozen"/>
+<text x="412" y="133" class="t-bt">ViT · 24 层 ❄ 冻结（freeze_mode=vit）</text>
+<text x="412" y="153" class="t-bl">patch_embed: Conv3d(3→1024, k=s=(2,16,16))</text>
+<text x="412" y="171" class="t-bl">→ (P, 1024) ＋ pos_embed（插值）＋ 2D RoPE</text>
+<text x="412" y="189" class="t-bl">24 × [LN → attn(16 heads) → LN → MLP 1024→4096→1024]</text>
+<text x="412" y="207" class="t-bl">→ (P, 1024)</text>
+<rect x="400" y="262" width="360" height="88" rx="8" class="mb vis"/>
+<text x="412" y="283" class="t-bt">merger 🔥 训练（2×2 patch → 1 个视觉 token）</text>
+<text x="412" y="303" class="t-bl">LN(1024) → view (V, 4096) → fc1 4096→4096</text>
+<text x="412" y="321" class="t-bl">→ GELU → fc2 4096→2048 → image_embeds (V, 2048)</text>
+<text x="412" y="339" class="t-bl">V = P/4 = 视觉 token 数</text>
+<rect x="800" y="20" width="330" height="158" rx="8" class="mb note"/>
+<text x="812" y="41" class="t-bt">图例 / 符号</text>
+<text x="812" y="61" class="t-bl">❄ 虚线框 = 冻结；🔥 = 训练</text>
+<text x="812" y="79" class="t-bl">蓝色 = 视觉路径 · 琥珀 = MLM · 紫色 = MAE</text>
+<text x="812" y="97" class="t-bl">T = pack 序列长度（≤ 65536）</text>
+<text x="812" y="115" class="t-bl">S = 样本条数 · I = 图片张数</text>
+<text x="812" y="133" class="t-bl">P = Σ t·h·w（patch 行数）· V = P/4</text>
+<text x="812" y="151" class="t-bl">N_mlm = 被 mask 的文本 token 数</text>
+<text x="812" y="169" class="t-bl">N_mae = 被选中重建的视觉 token 数</text>
+<rect x="30" y="382" width="730" height="64" rx="8" class="mb "/>
+<text x="42" y="403" class="t-bt">masked_scatter：image_embeds 按顺序写进 &lt;|image_pad|&gt; 位置</text>
+<text x="42" y="423" class="t-bl">inputs_embeds (1, T, 2048) 的 V 个视觉行 ← image_embeds (V, 2048)</text>
+<text x="42" y="441" class="t-bl">→ inputs_embeds (1, T, 2048)：文本行是词向量，视觉行是 merger 输出</text>
+<rect x="30" y="478" width="730" height="230" rx="8" class="mb llm"/>
+<text x="42" y="499" class="t-bt">Qwen3_5 LLM · 24 层 🔥 训练（样本内双向，样本间由 cu_seqlens 隔离）</text>
+<rect x="60" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="86" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="112" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="138" y="520" width="20" height="36" rx="3" class="bar-fa"/>
+<rect x="164" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="190" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="216" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="242" y="520" width="20" height="36" rx="3" class="bar-fa"/>
+<rect x="268" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="294" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="320" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="346" y="520" width="20" height="36" rx="3" class="bar-fa"/>
+<rect x="372" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="398" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="424" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="450" y="520" width="20" height="36" rx="3" class="bar-fa"/>
+<rect x="476" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="502" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="528" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="554" y="520" width="20" height="36" rx="3" class="bar-fa"/>
+<rect x="580" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="606" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="632" y="520" width="20" height="36" rx="3" class="bar-gdn"/>
+<rect x="658" y="520" width="20" height="36" rx="3" class="bar-fa"/>
+<text x="109" y="572" text-anchor="middle" class="t-grp">GDN×3 + FA</text>
+<text x="213" y="572" text-anchor="middle" class="t-grp">GDN×3 + FA</text>
+<text x="317" y="572" text-anchor="middle" class="t-grp">GDN×3 + FA</text>
+<text x="421" y="572" text-anchor="middle" class="t-grp">GDN×3 + FA</text>
+<text x="525" y="572" text-anchor="middle" class="t-grp">GDN×3 + FA</text>
+<text x="629" y="572" text-anchor="middle" class="t-grp">GDN×3 + FA</text>
+<text x="748" y="542" text-anchor="end" class="t-sm">层 0 → 23</text>
+<text x="42" y="598" class="t-bl">每层：norm → attn → +residual → norm → MLP(gate/up 2048→6144, down 6144→2048) → +residual</text>
+<text x="42" y="618" class="t-bl">层输入 / 输出：(1, T, 2048)；每 4 层里有 1 层 FA、3 层 GDN</text>
+<text x="42" y="638" class="t-bl">FA（6 层）：is_causal=False 双向；q 8 heads × 256，kv 2 heads × 256（GQA）；3 通道 mRoPE</text>
+<text x="42" y="658" class="t-bl">GDN（18 层）：(前向扫描 + 翻转反向扫描) / 2；conv1d k=4，16 heads × 128；反向用独立参数</text>
+<text x="42" y="678" class="t-bl">position_embeddings (cos, sin) ← rotary_emb(position_ids)，逐层下发</text>
+<rect x="800" y="478" width="330" height="92" rx="8" class="mb note"/>
+<text x="812" y="499" class="t-bt">pack 元信息（样本隔离 / 位置）</text>
+<text x="812" y="519" class="t-bl">packed_seqlens (S,) → cu_seqlens (S+1,)</text>
+<text x="812" y="537" class="t-bl">position_ids (4, 1, T)：通道 0 = arange，1–3 = mRoPE</text>
+<text x="812" y="555" class="t-bl">FA2 走 cu_seq_lens_q/k；GDN 走 cu_seqlens</text>
+<rect x="800" y="610" width="330" height="88" rx="8" class="mb mae"/>
+<text x="812" y="631" class="t-bt">MAE 目标（collator 产出，不进模型）</text>
+<text x="812" y="651" class="t-bl">pixel_labels (N_mae×4, 1536)</text>
+<text x="812" y="669" class="t-bl">mae_pred_index (N_mae,)：视觉 token 的绝对位置</text>
+<text x="812" y="687" class="t-bl">→ 与 mae_proj 的输出做 MSE</text>
+<rect x="200" y="740" width="390" height="50" rx="8" class="mb "/>
+<text x="212" y="761" class="t-bt">language_model.norm（RMSNorm 2048）</text>
+<text x="212" y="781" class="t-bl">→ hidden (1, T, 2048)</text>
+<rect x="30" y="826" width="165" height="88" rx="8" class="mb mlm"/>
+<text x="42" y="847" class="t-bt">选监督位（MLM）</text>
+<text x="42" y="867" class="t-bl">labels ≠ -100 的位置</text>
+<text x="42" y="885" class="t-bl">（mask 位的前一位）</text>
+<text x="42" y="903" class="t-bl">→ (N_mlm, 2048)</text>
+<rect x="215" y="826" width="165" height="88" rx="8" class="mb mlm"/>
+<text x="227" y="847" class="t-bt">lm_head 🔥（tie）</text>
+<text x="227" y="867" class="t-bl">Linear(2048, 248320)</text>
+<text x="227" y="885" class="t-bl">只对监督位算 logits</text>
+<text x="227" y="903" class="t-bl">→ (N_mlm, 248320)</text>
+<rect x="400" y="826" width="165" height="88" rx="8" class="mb mlm"/>
+<text x="412" y="847" class="t-bt">ForMaskedLMLoss</text>
+<text x="412" y="867" class="t-bl">CE，不再 shift</text>
+<text x="412" y="885" class="t-bl">对 N_mlm 个位置取平均</text>
+<text x="412" y="903" class="t-bl">→ <tspan class="f-mlm">mlm_loss</tspan></text>
+<rect x="600" y="826" width="165" height="88" rx="8" class="mb mae"/>
+<text x="612" y="847" class="t-bt">取视觉位（MAE）</text>
+<text x="612" y="867" class="t-bl">index_select</text>
+<text x="612" y="885" class="t-bl">mae_pred_index</text>
+<text x="612" y="903" class="t-bl">→ (N_mae, 2048)</text>
+<rect x="785" y="826" width="165" height="88" rx="8" class="mb mae"/>
+<text x="797" y="847" class="t-bt">mae_proj 🔥</text>
+<text x="797" y="867" class="t-bl">Linear(2048, 6144)</text>
+<text x="797" y="885" class="t-bl">（decoder = 0 层，跳过）</text>
+<text x="797" y="903" class="t-bl">→ (N_mae, 6144)</text>
+<rect x="970" y="826" width="165" height="88" rx="8" class="mb mae"/>
+<text x="982" y="847" class="t-bt">view + MSE</text>
+<text x="982" y="867" class="t-bl">view (N_mae, 4, 1536)</text>
+<text x="982" y="885" class="t-bl">⟵ pixel_labels</text>
+<text x="982" y="903" class="t-bl">→ <tspan class="f-mae">mae_loss</tspan></text>
+<rect x="360" y="946" width="440" height="50" rx="8" class="mb loss"/>
+<text x="580" y="971" text-anchor="middle" class="t-eq">loss = <tspan class="f-mlm">mlm_loss</tspan> + 0.5 × <tspan class="f-mae">mae_loss</tspan></text>
+<text x="580" y="988" text-anchor="middle" class="t-sm">两个 loss 各自是均值；0.5 是固定权重</text>
+<line x1="205" y1="82" x2="205" y2="112" class="fl" stroke="#64748b" marker-end="url(#arr-slate)"/>
+<line x1="580" y1="82" x2="580" y2="112" class="fl" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<line x1="580" y1="232" x2="580" y2="262" class="fl" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<line x1="205" y1="174" x2="205" y2="382" class="fl" stroke="#64748b" marker-end="url(#arr-slate)"/>
+<line x1="580" y1="350" x2="580" y2="382" class="fl" stroke="#2563eb" marker-end="url(#arr-blue)"/>
+<line x1="395" y1="446" x2="395" y2="478" class="fl" stroke="#64748b" marker-end="url(#arr-slate)"/>
+<line x1="800" y1="524" x2="760" y2="524" class="fl" stroke="#64748b" marker-end="url(#arr-slate)"/>
+<line x1="395" y1="708" x2="395" y2="740" class="fl" stroke="#64748b" marker-end="url(#arr-slate)"/>
+<line x1="395" y1="790" x2="395" y2="806" class="fl" stroke="#64748b"/>
+<line x1="112.5" y1="806" x2="682.5" y2="806" class="fl" stroke="#64748b"/>
+<line x1="112.5" y1="806" x2="112.5" y2="826" class="fl" stroke="#d97706" marker-end="url(#arr-amber)"/>
+<line x1="682.5" y1="806" x2="682.5" y2="826" class="fl" stroke="#7c3aed" marker-end="url(#arr-purple)"/>
+<line x1="195" y1="870" x2="215" y2="870" class="fl" stroke="#d97706" marker-end="url(#arr-amber)"/>
+<line x1="380" y1="870" x2="400" y2="870" class="fl" stroke="#d97706" marker-end="url(#arr-amber)"/>
+<line x1="765" y1="870" x2="785" y2="870" class="fl" stroke="#7c3aed" marker-end="url(#arr-purple)"/>
+<line x1="950" y1="870" x2="970" y2="870" class="fl" stroke="#7c3aed" marker-end="url(#arr-purple)"/>
+<line x1="1052.5" y1="698" x2="1052.5" y2="826" class="fl" stroke="#7c3aed" marker-end="url(#arr-purple)"/>
+<line x1="482.5" y1="914" x2="482.5" y2="946" class="fl" stroke="#d97706" marker-end="url(#arr-amber)"/>
+<polyline points="1052.5,914 1052.5,971 800,971" class="fl" stroke="#7c3aed" marker-end="url(#arr-purple)"/>
+<text x="215" y="282" class="t-sm">inputs_embeds (1, T, 2048)</text>
+<text x="405" y="466" class="t-sm">(1, T, 2048)</text>
+<text x="405" y="728" class="t-sm">(1, T, 2048)</text>
+<text x="695" y="810" class="t-sm">同一份 hidden 供给两个头</text>
+<text x="582" y="370" class="t-sm">image_embeds (V, 2048)</text>
+</svg>

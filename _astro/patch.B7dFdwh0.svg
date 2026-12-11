@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 458" role="img" aria-label="MAE 数据侧：patch 网格、pixel_values 行序与噪声替换">
+<style><![CDATA[
+
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#111827; --muted:#4b5563; --faint:#6b7280; --line:#e5e7eb;
+  --mlm:#b45309; --mlm-fill:#fcd34d; --mlm-bg:#fffbeb; --mlm-bd:#f59e0b;
+  --mae:#6d28d9; --mae-fill:#ddd6fe; --mae-bg:#f5f3ff; --mae-bd:#8b5cf6;
+  --vis:#1d4ed8; --vis-fill:#dbeafe; --vis-bg:#eff6ff; --vis-bd:#60a5fa;
+  --ok:#047857; --ok-fill:#d1fae5; --ok-bg:#ecfdf5; --ok-bd:#34d399;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+a{color:var(--vis)}
+header{background:#0f172a;color:#f8fafc;padding:34px 0 26px}
+header h1{margin:0 0 8px;font-size:26px;line-height:1.35;letter-spacing:.2px}
+header p{margin:0;color:#cbd5e1;max-width:940px;font-size:14.5px}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:3px 11px;font-size:12.5px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:13.5px;padding:4px 10px;border-radius:6px}
+nav a:hover{background:#f1f5f9;color:var(--ink)}
+section{scroll-margin-top:56px;padding:30px 0 6px}
+h3[id]{scroll-margin-top:64px}
+h2{font-size:21px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:16.5px;margin:24px 0 8px}
+h4{font-size:14.5px;margin:16px 0 6px;color:var(--muted)}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+small{color:var(--faint)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:13px;color:var(--faint);font-weight:600;margin-bottom:2px}
+.stat span{font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.9em;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px}
+.eq{font-size:22px;text-align:center;margin:6px 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.c-mlm{color:var(--mlm);font-weight:700}
+.c-mae{color:var(--mae);font-weight:700}
+.c-vis{color:var(--vis);font-weight:700}
+.tag{display:inline-block;border-radius:5px;padding:0 7px;font-size:12.5px;font-weight:600;border:1px solid}
+.tag.mlm{color:var(--mlm);background:var(--mlm-bg);border-color:var(--mlm-bd)}
+.tag.mae{color:var(--mae);background:var(--mae-bg);border-color:var(--mae-bd)}
+.tag.vis{color:var(--vis);background:var(--vis-bg);border-color:var(--vis-bd)}
+.tag.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-bd)}
+.note{border-left:4px solid var(--vis-bd);background:var(--vis-bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn{border-left:4px solid var(--mlm-bd);background:var(--mlm-bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.note p,.warn p{margin:4px 0}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--faint);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.18)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0}
+.flow .box{flex:0 1 auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.45}
+.flow .box small{display:block;font-size:12px}
+.flow .box.mlm{border-color:var(--mlm-bd);background:var(--mlm-bg)}
+.flow .box.mae{border-color:var(--mae-bd);background:var(--mae-bg)}
+.flow .box.vis{border-color:var(--vis-bd);background:var(--vis-bg)}
+.flow .box.ok{border-color:var(--ok-bd);background:var(--ok-bg)}
+.flow .box.frozen{border-style:dashed;color:var(--muted)}
+.flow .arr{align-self:center;color:#94a3b8;font-size:18px;line-height:1}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:9px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:#0f172a;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.bar{display:flex;height:30px;border-radius:7px;overflow:hidden;border:1px solid var(--line);font-size:12.5px;margin:8px 0}
+.bar div{display:flex;align-items:center;justify-content:center;color:#1f2937;white-space:nowrap}
+footer{margin:36px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+/* ── SVG 文本样式 ── */
+svg text{font-family:inherit}
+.t-lbl{font-size:12.5px;fill:#334155;font-weight:600}
+.t-sm{font-size:11.5px;fill:#64748b}
+.t-mut{font-size:11px;fill:#9ca3b8;text-anchor:middle;dominant-baseline:central}
+.t-cell{font-size:13px;fill:#111827;text-anchor:middle;dominant-baseline:central}
+.t-x{font-size:13px;fill:#dc2626;text-anchor:middle}
+/* ── 模型结构图 ── */
+.mb{fill:#fff;stroke:#cbd5e1;stroke-width:1.2}
+.mb.vis{fill:#eff6ff;stroke:#60a5fa}
+.mb.frozen{fill:#f8fafc;stroke:#94a3b8;stroke-dasharray:5 4}
+.mb.llm{fill:#f8fafc;stroke:#64748b}
+.mb.mlm{fill:#fffbeb;stroke:#f59e0b}
+.mb.mae{fill:#f5f3ff;stroke:#8b5cf6}
+.mb.note{fill:#f8fafc;stroke:#e2e8f0}
+.mb.loss{fill:#fef3c7;stroke:#d97706;stroke-width:1.6}
+.t-bt{font-size:13px;font-weight:700;fill:#0f172a}
+.t-bl{font-size:11.5px;fill:#334155}
+.t-grp{font-size:10px;fill:#64748b}
+.t-eq{font-size:15px;font-weight:700;fill:#0f172a}
+.f-mlm{fill:#b45309;font-weight:700}
+.f-mae{fill:#6d28d9;font-weight:700}
+.f-vis{fill:#1d4ed8;font-weight:700}
+.fl{stroke-width:1.6;fill:none}
+.bar-gdn{fill:#e2e8f0;stroke:#94a3b8;stroke-width:.8}
+.bar-fa{fill:#bfdbfe;stroke:#3b82f6;stroke-width:.8}
+.cell{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1}
+.cell.m{fill:var(--mlm-fill);stroke:var(--mlm-bd)}
+.cell.v{fill:var(--vis-fill);stroke:var(--vis-bd)}
+.cell.p{fill:var(--mae-fill);stroke:var(--mae-bd)}
+.cell.s{fill:#cbd5e1;stroke:#94a3b8}
+.cell.h{fill:#f1f5f9;stroke:#cbd5e1}
+.cell.hm{fill:var(--mlm-fill);stroke:var(--mlm-bd);stroke-width:1.6}
+.cell.no{fill:#f3f4f6;stroke:#e5e7eb}
+.tk{stroke-width:.7}
+.bidir{stroke:#64748b;stroke-width:1.2;fill:none}
+.cu{stroke:#dc2626;stroke-width:1;stroke-dasharray:4 3}
+
+]]></style>
+
+  <defs>
+    <pattern id="noise" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#ede9fe"/>
+      <circle cx="2" cy="3" r="1.2" fill="#7c3aed"/>
+      <circle cx="7" cy="6" r="1.0" fill="#a78bfa"/>
+      <circle cx="4" cy="8" r="0.9" fill="#c4b5fd"/>
+      <circle cx="8" cy="1.5" r="0.8" fill="#6d28d9"/>
+    </pattern>
+    <pattern id="patch-grid" width="28" height="28" patternUnits="userSpaceOnUse" x="30" y="44">
+      <rect width="28" height="28" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="row-orig" width="14" height="24" patternUnits="userSpaceOnUse" x="30" y="326">
+      <rect width="12" height="24" rx="2" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="row-masked" width="14" height="24" patternUnits="userSpaceOnUse" x="30" y="366">
+      <rect width="12" height="24" rx="2" fill="#dbeafe" stroke="#93c5fd" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="row-label" width="14" height="24" patternUnits="userSpaceOnUse" x="30" y="420">
+      <rect width="12" height="24" rx="2" fill="#d1fae5" stroke="#34d399" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <text x="142" y="30" text-anchor="middle" class="t-lbl">一张图 → 8×8 patch（每格 16×16 像素）</text>
+  <rect x="30" y="44" width="224" height="224" fill="url(#patch-grid)"/>
+  <rect x="86"  y="44"  width="56" height="56" fill="url(#noise)"/>
+  <rect x="198" y="100" width="56" height="56" fill="url(#noise)"/>
+  <rect x="30"  y="156" width="56" height="56" fill="url(#noise)"/>
+  <rect x="142" y="212" width="56" height="56" fill="url(#noise)"/>
+  <g stroke="#1d4ed8" stroke-width="1.6" fill="none">
+    <rect x="30" y="44" width="224" height="224"/>
+    <line x1="86"  y1="44" x2="86"  y2="268"/><line x1="142" y1="44" x2="142" y2="268"/><line x1="198" y1="44" x2="198" y2="268"/>
+    <line x1="30" y1="100" x2="254" y2="100"/><line x1="30" y1="156" x2="254" y2="156"/><line x1="30" y1="212" x2="254" y2="212"/>
+  </g>
+  <text x="142" y="290" text-anchor="middle" class="t-sm">粗框 = 2×2 patch = 1 个视觉 token（32×32 像素）</text>
+
+  <text x="300" y="62"  class="t-lbl">① 逐样本：每个视觉 token 独立抽 Bernoulli(0.5)</text>
+  <text x="300" y="92"  class="t-lbl">② 选中 token 的 4 行原始 patch → pixel_labels</text>
+  <text x="300" y="122" class="t-lbl">③ 同样这 4 行在 pixel_values 里换成 N(0,1) × noise_scale 噪声</text>
+  <text x="300" y="152" class="t-lbl">④ mae_pred_index 记下这些 token 的绝对位置</text>
+  <text x="300" y="190" class="t-sm">未选中的 token 保持原样；噪声与目标都在归一化空间</text>
+  <text x="300" y="212" class="t-sm">（mean = std = 0.5，像素值域约 [-1, 1]）；视频不参与 MAE</text>
+
+  <text x="58"  y="316" class="t-mut">t0</text><text x="114" y="316" class="t-mut">t1</text><text x="170" y="316" class="t-mut">t2</text>
+  <text x="226" y="316" class="t-mut">t3</text><text x="282" y="316" class="t-mut">t4</text><text x="338" y="316" class="t-mut">t5</text>
+  <text x="394" y="316" class="t-mut">t6</text><text x="450" y="316" class="t-mut">t7</text><text x="506" y="316" class="t-mut">t8</text>
+  <text x="562" y="316" class="t-mut">t9</text><text x="618" y="316" class="t-mut">t10</text><text x="674" y="316" class="t-mut">t11</text>
+  <text x="730" y="316" class="t-mut">t12</text><text x="786" y="316" class="t-mut">t13</text><text x="842" y="316" class="t-mut">t14</text>
+  <text x="898" y="316" class="t-mut">t15</text>
+
+  <rect x="30" y="326" width="896" height="24" fill="url(#row-orig)"/>
+  <rect x="30" y="366" width="896" height="24" fill="url(#row-masked)"/>
+  <g fill="url(#noise)" stroke="#7c3aed" stroke-width="0.8">
+    <rect x="86"  y="366" width="12" height="24" rx="2"/><rect x="100" y="366" width="12" height="24" rx="2"/>
+    <rect x="114" y="366" width="12" height="24" rx="2"/><rect x="128" y="366" width="12" height="24" rx="2"/>
+    <rect x="422" y="366" width="12" height="24" rx="2"/><rect x="436" y="366" width="12" height="24" rx="2"/>
+    <rect x="450" y="366" width="12" height="24" rx="2"/><rect x="464" y="366" width="12" height="24" rx="2"/>
+    <rect x="478" y="366" width="12" height="24" rx="2"/><rect x="492" y="366" width="12" height="24" rx="2"/>
+    <rect x="506" y="366" width="12" height="24" rx="2"/><rect x="520" y="366" width="12" height="24" rx="2"/>
+    <rect x="814" y="366" width="12" height="24" rx="2"/><rect x="828" y="366" width="12" height="24" rx="2"/>
+    <rect x="842" y="366" width="12" height="24" rx="2"/><rect x="856" y="366" width="12" height="24" rx="2"/>
+  </g>
+  <g stroke="#1d4ed8" stroke-width="1" opacity=".55">
+    <line x1="30"  y1="322" x2="30"  y2="394"/><line x1="86"  y1="322" x2="86"  y2="394"/>
+    <line x1="142" y1="322" x2="142" y2="394"/><line x1="198" y1="322" x2="198" y2="394"/>
+    <line x1="254" y1="322" x2="254" y2="394"/><line x1="310" y1="322" x2="310" y2="394"/>
+    <line x1="366" y1="322" x2="366" y2="394"/><line x1="422" y1="322" x2="422" y2="394"/>
+    <line x1="478" y1="322" x2="478" y2="394"/><line x1="534" y1="322" x2="534" y2="394"/>
+    <line x1="590" y1="322" x2="590" y2="394"/><line x1="646" y1="322" x2="646" y2="394"/>
+    <line x1="702" y1="322" x2="702" y2="394"/><line x1="758" y1="322" x2="758" y2="394"/>
+    <line x1="814" y1="322" x2="814" y2="394"/><line x1="870" y1="322" x2="870" y2="394"/>
+    <line x1="926" y1="322" x2="926" y2="394"/>
+  </g>
+  <rect x="30" y="420" width="224" height="24" fill="url(#row-label)"/>
+  <g stroke="#047857" stroke-width="1">
+    <line x1="86"  y1="416" x2="86"  y2="448"/><line x1="142" y1="416" x2="142" y2="448"/><line x1="198" y1="416" x2="198" y2="448"/>
+  </g>
+
+  <text x="940" y="343" class="t-lbl">pixel_values（原始）</text>
+  <text x="940" y="383" class="t-lbl">pixel_values（送进 ViT）</text>
+  <text x="270" y="437" class="t-lbl">pixel_labels（MAE 目标）：只有被选中的 4×4 行</text>
+</svg>

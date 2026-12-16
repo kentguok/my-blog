@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 440" width="1080" height="440" role="img" aria-label="MoCa CPT 一条 step 的数据流：pack 序列、MLM 与 MAE 双目标">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5d7f99"/>
+    </marker>
+    <style>
+      .box { fill: #fffdf6; stroke: #8aa4b5; stroke-width: 1.4; }
+      .t { font-family: "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; fill: #153d51; font-size: 12.5px; }
+      .b { font-weight: 700; }
+      .s { font-size: 11px; fill: #4b6b80; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; fill: #3c5a6e; }
+      .line { stroke: #5d7f99; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .tag { font-family: "PingFang SC", system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- 1. data -->
+  <rect class="box" x="24" y="130" width="168" height="104" rx="8"/>
+  <text class="t b" x="40" y="156">Dataset</text>
+  <text class="t s" x="40" y="176">data_config · 24 个 domain</text>
+  <text class="t s" x="40" y="193">prob_row：每行按 domain</text>
+  <text class="t s" x="40" y="210">填满 4096 token</text>
+  <text class="t s" x="40" y="227">16 行 → 一条 pack 序列</text>
+
+  <line class="line" x1="194" y1="182" x2="224" y2="182"/>
+
+  <!-- 2. collator -->
+  <rect class="box" x="228" y="88" width="212" height="188" rx="8"/>
+  <text class="t b" x="244" y="113">Collator：造两类目标</text>
+  <rect x="244" y="122" width="180" height="3.5" fill="#b07b2a" opacity="0.8"/>
+  <text class="t s" x="244" y="143">① MLM：选位 · 80/10/10</text>
+  <text class="t s" x="244" y="160">labels 只留 mask 位，再左移一位</text>
+  <rect x="244" y="172" width="180" height="3.5" fill="#6d5a9c" opacity="0.8"/>
+  <text class="t s" x="244" y="193">② MAE：选中视觉 token 的</text>
+  <text class="t s" x="244" y="210">4 行 patch 换成高斯噪声</text>
+  <text class="t s" x="244" y="227">原值存 pixel_labels</text>
+  <text class="t mono" x="244" y="249">input_ids/labels (1, T)</text>
+  <text class="t mono" x="244" y="264">pixel_values (P, 1536)</text>
+
+  <line class="line" x1="442" y1="182" x2="470" y2="182"/>
+
+  <!-- 3. model -->
+  <rect class="box" x="474" y="88" width="196" height="188" rx="8"/>
+  <text class="t b" x="490" y="113">Model</text>
+  <text class="t s" x="490" y="136">ViT 24 层 · 冻结</text>
+  <text class="t s" x="490" y="153">↓ merger（2×2 → 2048）· 训练</text>
+  <text class="t s" x="490" y="170">↓ masked_scatter 回 image_pad</text>
+  <text class="t s" x="490" y="187">LLM 24 层 · 样本内双向 · 训练</text>
+  <text class="t s" x="490" y="204">↓ final RMSNorm</text>
+  <text class="t mono" x="490" y="226">hidden (1, T, 2048)</text>
+  <text class="t s" x="490" y="248">cu_seqlens 隔离样本；FA 双向，</text>
+  <text class="t s" x="490" y="265">GDN 前向/反向扫描取平均</text>
+
+  <!-- 4a. mlm head -->
+  <line class="line" x1="672" y1="125" x2="706" y2="118"/>
+  <rect class="box" x="710" y="70" width="176" height="96" rx="8"/>
+  <rect x="710" y="70" width="176" height="3.5" fill="#b07b2a" opacity="0.8"/>
+  <text class="tag" x="724" y="94" fill="#9a661b">MLM 头</text>
+  <text class="t b" x="724" y="116">lm_head + CE</text>
+  <text class="t s" x="724" y="136">只对 N_mlm 个监督位过 lm_head</text>
+  <text class="t mono" x="724" y="154">(N_mlm, 248320)</text>
+
+  <!-- 4b. mae head -->
+  <line class="line" x1="672" y1="240" x2="706" y2="248"/>
+  <rect class="box" x="710" y="206" width="176" height="112" rx="8"/>
+  <rect x="710" y="206" width="176" height="3.5" fill="#6d5a9c" opacity="0.8"/>
+  <text class="tag" x="724" y="230" fill="#5d4a8a">MAE 头</text>
+  <text class="t b" x="724" y="252">mae_proj + MSE</text>
+  <text class="t s" x="724" y="271">Linear 2048 → 6144（≈12.6M）</text>
+  <text class="t s" x="724" y="288">view (N_mae, 4, 1536)</text>
+  <text class="t s" x="724" y="305">fp32 逐元素平均</text>
+
+  <!-- 5. loss -->
+  <line class="line" x1="888" y1="118" x2="922" y2="160"/>
+  <line class="line" x1="888" y1="262" x2="922" y2="240"/>
+  <rect class="box" x="926" y="128" width="132" height="164" rx="8"/>
+  <text class="t b" x="942" y="156">loss</text>
+  <text class="t s" x="942" y="178">mlm_loss</text>
+  <text class="t s" x="942" y="196">+ 0.5 ×</text>
+  <text class="t s" x="942" y="214">mae_loss</text>
+  <text class="t s" x="942" y="242">两项各自取</text>
+  <text class="t s" x="942" y="259">均值后加权</text>
+
+  <!-- legend + notes -->
+  <rect x="24" y="360" width="12" height="12" fill="#b07b2a" opacity="0.8"/>
+  <text class="t s" x="42" y="371">文本 MLM 路径</text>
+  <rect x="150" y="360" width="12" height="12" fill="#6d5a9c" opacity="0.8"/>
+  <text class="t s" x="168" y="371">视觉 MAE 路径</text>
+  <text class="t s" x="24" y="404">T = pack 序列长度（≤ 16 × 4096）· P = Σ t·h·w（patch 行数）· V = P/4 视觉 token 数</text>
+  <text class="t s" x="24" y="424">N_mlm / N_mae = 两种监督位的数量；同一份 final hidden 同时供给 lm_head 与 mae_proj</text>
+</svg>

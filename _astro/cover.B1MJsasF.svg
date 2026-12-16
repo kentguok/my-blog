@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" width="1600" height="760" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3f6fb0"/></marker><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b5cc4"/></marker></defs>
+<rect width="1600" height="760" fill="#faf8f2"/>
+<g stroke="#f0ece2" stroke-width="1">
+<line x1="80" y1="0" x2="80" y2="760"/>
+<line x1="160" y1="0" x2="160" y2="760"/>
+<line x1="240" y1="0" x2="240" y2="760"/>
+<line x1="320" y1="0" x2="320" y2="760"/>
+<line x1="400" y1="0" x2="400" y2="760"/>
+<line x1="480" y1="0" x2="480" y2="760"/>
+<line x1="560" y1="0" x2="560" y2="760"/>
+<line x1="640" y1="0" x2="640" y2="760"/>
+<line x1="720" y1="0" x2="720" y2="760"/>
+<line x1="800" y1="0" x2="800" y2="760"/>
+<line x1="880" y1="0" x2="880" y2="760"/>
+<line x1="960" y1="0" x2="960" y2="760"/>
+<line x1="1040" y1="0" x2="1040" y2="760"/>
+<line x1="1120" y1="0" x2="1120" y2="760"/>
+<line x1="1200" y1="0" x2="1200" y2="760"/>
+<line x1="1280" y1="0" x2="1280" y2="760"/>
+<line x1="1360" y1="0" x2="1360" y2="760"/>
+<line x1="1440" y1="0" x2="1440" y2="760"/>
+<line x1="1520" y1="0" x2="1520" y2="760"/>
+<line x1="0" y1="80" x2="1600" y2="80"/>
+<line x1="0" y1="160" x2="1600" y2="160"/>
+<line x1="0" y1="240" x2="1600" y2="240"/>
+<line x1="0" y1="320" x2="1600" y2="320"/>
+<line x1="0" y1="400" x2="1600" y2="400"/>
+<line x1="0" y1="480" x2="1600" y2="480"/>
+<line x1="0" y1="560" x2="1600" y2="560"/>
+<line x1="0" y1="640" x2="1600" y2="640"/>
+<line x1="0" y1="720" x2="1600" y2="720"/>
+</g>
+<text x="72" y="92" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="3" fill="#6b7a8f">PAPER NOTES · 多模态与检索</text>
+<text x="70" y="172" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="66" font-weight="700" fill="#1f2a37">CLIP</text>
+<text x="72" y="254" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="36" font-weight="700" fill="#2c4660">图像和文本如何进入同一个向量空间</text>
+<circle cx="84" cy="320" r="9" fill="#3f6fb0"/>
+<text x="108" y="330" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="28" fill="#3a4656">图片塔 + 文字塔</text>
+<circle cx="84" cy="372" r="9" fill="#7b5cc4"/>
+<text x="108" y="382" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="28" fill="#3a4656">对比学习与温度系数</text>
+<circle cx="84" cy="424" r="9" fill="#e0a05c"/>
+<text x="108" y="434" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="28" fill="#3a4656">相似度矩阵对角线</text>
+<line x1="72" y1="688" x2="1528" y2="688" stroke="#ddd6c8" stroke-width="2"/>
+<text x="72" y="722" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#7b8fa1">2026-12-16 · 多模态与检索 · #CLIP #多模态</text>
+<rect x="800" y="82" width="740" height="580" rx="26" fill="#f2f6fb" stroke="#d7e2ef" stroke-width="2"/>
+<rect x="840" y="120" width="150" height="120" rx="14" fill="#ffffff" stroke="#3f6fb0" stroke-width="2.5"/>
+<circle cx="892" cy="172" r="18" fill="#f6c96b"/>
+<path d="M862,224 L902,166 L930,206 L950,186 L968,224 Z" fill="#b7d3ef" stroke="#7ea6cf" stroke-width="2"/>
+<rect x="840" y="380" width="150" height="120" rx="14" fill="#ffffff" stroke="#7b5cc4" stroke-width="2.5"/>
+<text x="855" y="422" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#1f2a37" text-anchor="start">一只猫</text>
+<text x="855" y="460" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="25" font-weight="700" fill="#1f2a37" text-anchor="start">在晒太阳</text>
+<path d="M996,180 L1052,180" fill="none" stroke="#3f6fb0" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M996,440 L1052,440" fill="none" stroke="#7b5cc4" stroke-width="3" marker-end="url(#arp)"/>
+<rect x="1058" y="140" width="188" height="80" rx="14" fill="#dce9f8" stroke="#3f6fb0" stroke-width="2.5"/>
+<text x="1152" y="174" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" font-weight="700" fill="#2c4660" text-anchor="middle">Image Encoder</text>
+<text x="1152" y="202" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="500" fill="#6b7a8f" text-anchor="middle">图像塔</text>
+<rect x="1058" y="400" width="188" height="80" rx="14" fill="#ece6f8" stroke="#7b5cc4" stroke-width="2.5"/>
+<text x="1152" y="434" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" font-weight="700" fill="#4a3a86" text-anchor="middle">Text Encoder</text>
+<text x="1152" y="462" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="500" fill="#6b7a8f" text-anchor="middle">文本塔</text>
+<path d="M1248,180 L1310,250" fill="none" stroke="#3f6fb0" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M1248,440 L1310,372" fill="none" stroke="#7b5cc4" stroke-width="3" marker-end="url(#arp)"/>
+<rect x="1318" y="236" width="190" height="190" rx="16" fill="#ffffff" stroke="#c9d6e2" stroke-width="2.5"/>
+<rect x="1336" y="254" width="32" height="32" rx="6" fill="#3f6fb0" opacity="1"/>
+<rect x="1376" y="254" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1416" y="254" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1456" y="254" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1336" y="294" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1376" y="294" width="32" height="32" rx="6" fill="#3f6fb0" opacity="1"/>
+<rect x="1416" y="294" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1456" y="294" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1336" y="334" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1376" y="334" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1416" y="334" width="32" height="32" rx="6" fill="#3f6fb0" opacity="1"/>
+<rect x="1456" y="334" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1336" y="374" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1376" y="374" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1416" y="374" width="32" height="32" rx="6" fill="#eef2f6" opacity="1"/>
+<rect x="1456" y="374" width="32" height="32" rx="6" fill="#3f6fb0" opacity="1"/>
+<text x="1413" y="470" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="23" font-weight="700" fill="#2c4660" text-anchor="middle">相似度矩阵</text>
+<text x="1413" y="502" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="500" fill="#6b7a8f" text-anchor="middle">对角线拉近，非对角推远</text>
+<text x="880" y="590" font-family="'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="21" font-weight="700" fill="#3a4656" text-anchor="start">对比学习：N 对图文，一次算 N×N 相似度</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a6480"/>
+    </marker>
+    <style>
+      .b { font-size: 15px; font-weight: 600; fill: #2c4660; }
+      .t { font-size: 14px; fill: #223142; }
+      .s { font-size: 11px; fill: #5b6f83; }
+      .box { fill: #eef3f8; stroke: #8aa2b8; stroke-width: 1.2; }
+      .box2 { fill: #e3ebf3; stroke: #6f8ba4; stroke-width: 1.3; }
+      .line { stroke: #4a6480; stroke-width: 1.4; fill: none; marker-end: url(#ar2); }
+      .plus { font-size: 20px; fill: #4a6480; font-weight: 700; }
+    </style>
+  </defs>
+  <text x="20" y="26" class="b" style="font-size:16px">多目标 reward 与组内 Advantage：连续分数决定“拉近/推远”的力度</text>
+
+  <!-- left: three reward parts -->
+  <rect x="24" y="50" width="192" height="62" rx="8" class="box"/>
+  <text x="120" y="74" text-anchor="middle" class="b">Relevance · TaoSR1</text>
+  <text x="120" y="94" text-anchor="middle" class="s">42B-MoE，冻结，相关性打分</text>
+  <rect x="24" y="122" width="192" height="54" rx="8" class="box"/>
+  <text x="120" y="145" text-anchor="middle" class="b">Quality</text>
+  <text x="120" y="163" text-anchor="middle" class="s">历史交易、满意度等质量信号</text>
+  <rect x="24" y="186" width="192" height="54" rx="8" class="box"/>
+  <text x="120" y="209" text-anchor="middle" class="b">Exclusivity</text>
+  <text x="120" y="227" text-anchor="middle" class="s">与倒排重叠越低，排他性越高</text>
+
+  <text x="228" y="88" class="plus">+</text>
+  <text x="228" y="156" class="plus">+</text>
+  <path d="M236 162 H258" class="line"/>
+
+  <rect x="262" y="120" width="130" height="86" rx="8" class="box2"/>
+  <text x="327" y="146" text-anchor="middle" class="b">统一 reward</text>
+  <text x="327" y="168" text-anchor="middle" class="t">r = f + g + h</text>
+  <text x="327" y="188" text-anchor="middle" class="s">每个候选一个连续分</text>
+
+  <path d="M392 163 H424" class="line"/>
+  <rect x="428" y="120" width="138" height="86" rx="8" class="box"/>
+  <text x="497" y="146" text-anchor="middle" class="b">组内标准化</text>
+  <text x="497" y="167" text-anchor="middle" class="t">A = (r − μ) / σ</text>
+  <text x="497" y="188" text-anchor="middle" class="s">同一 query 的 Top-K 一组</text>
+
+  <!-- right: paper case table -->
+  <rect x="596" y="44" width="290" height="258" rx="10" fill="#f7fafc" stroke="#c9d6e2"/>
+  <text x="612" y="68" class="b">论文案例：同一 query 的 Top-K</text>
+  <text x="612" y="88" class="s">“方形不锈钢水箱”候选（数值取整）</text>
+  <line x1="612" y1="100" x2="870" y2="100" stroke="#c9d6e2"/>
+  <text x="612" y="122" class="s">候选</text><text x="772" y="122" class="s">r</text><text x="806" y="122" class="s">A</text><text x="850" y="122" class="s">方向</text>
+  <text x="612" y="148" class="t">304 不锈钢长方</text><text x="772" y="148" class="t">0.99</text><text x="806" y="148" class="t">+1.2</text><text x="850" y="148" class="s">↑</text>
+  <text x="612" y="176" class="t">定制不锈钢方形</text><text x="772" y="176" class="t">0.99</text><text x="806" y="176" class="t">+1.2</text><text x="850" y="176" class="s">↑</text>
+  <text x="612" y="204" class="t">塑料 PE 方形</text><text x="772" y="204" class="t">0.44</text><text x="806" y="204" class="t">−0.6</text><text x="850" y="204" class="s">↓</text>
+  <text x="612" y="232" class="t">水槽置物架</text><text x="772" y="232" class="t">0.29</text><text x="806" y="232" class="t">−1.0</text><text x="850" y="232" class="s">↓</text>
+  <text x="612" y="262" class="s">同样“很像”，材质/用途差在细粒度；</text>
+  <text x="612" y="278" class="s">强相关性模型给连续分，不止正/负标签。</text>
+
+  <text x="24" y="330" class="s">注：A 为同一 query 组内标准化后的相对值；正 A 拉的力度大，负 A 推的力度大；r 的绝对标度不跨组比较。</text>
+</svg>
